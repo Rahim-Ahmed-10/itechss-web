@@ -1,36 +1,17 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Software Requirements Specification (SRS)Project Title: iTechss Corporate Website Redesign & Interactive SkeletonReference Website: www.itechss.netTarget Delivery: December 2, 2026   1. Project Overview & ObjectivePurpose: Redesign and modernize the existing itechss.net web presence into a clean, high-converting B2B enterprise consulting, corporate training, and software solutions platform.   Core Scope: Deliver a complete website navigation skeleton (multi-level dropdown architecture and full sitemap) paired with a fully functional, responsive Landing Page.   Brand Positioning: "People and Process Drive Product Innovation" — anchored on three pillars: Skill-Up, Consultancy Services, and Technology Solutions.   2. Functional Requirements (FR)FR-01 — Navigation Skeleton & Mega-Dropdowns:Sticky top header featuring the itechss brand identity, search trigger, primary navigation links (About Us, Skill-Up, Consultancy Services, Technology Solutions), and a primary CTA (Book a Consultation).   Interactive dropdown menus displaying sub-pages for each category to demonstrate the full site skeleton.   Responsive mobile drawer menu for smaller viewports.FR-02 — Hero & Core Pillars Section:High-contrast split hero section communicating the brand's core value proposition with primary and secondary action buttons.   Three interactive pillar cards (The Right Skills, The Right Growth, Map Your Process, Maximize Impact!, and Strategic Digital Solutions For Lasting Success) linked directly to their respective service tabs.   FR-03 — Interactive Tabbed Services Explorer:Consolidate long-scrolling service lists into three switchable tabs:Skill-Up & Training: CBAP Certification, Service Design Workshop, Digital Product Management.   Business Consultancy: Business Process Documentation, Requirements Gathering, Software Selection, System Implementation.   Enterprise Software Solutions: Enterprise Mobility, Software Integration, Maintenance & Support, Custom Product Development, AI/IoT/Blockchain Consulting.   FR-04 — Enterprise Products Showcase:Structured product grid highlighting flagship platforms: Learning Management System (LMS), E-Commerce Platform, and Custom ERP, complete with feature highlights and demo request triggers.FR-05 — Social Proof & Impact Gallery:Client logo strip featuring verified engagements (Prime Bank, Robi Axiata, PMI Bangladesh, Soft BD, Max Foundation).   Testimonial spotlight featuring Pranjan Das (General Manager, Robi Axiata Ltd).   Clean grid layout for Impact Moments training and corporate event photos.   FR-06 — Consultation Booking Modal & Sitemap Footer:Interactive modal triggered by CTA buttons allowing prospective clients to submit their name, company, service interest, and message.Comprehensive footer organizing the entire website skeleton into logical columns.3. Non-Functional Requirements (NFR)Visual Design & UX: Transition from heavy flat green backgrounds to a clean off-white canvas (#F8FAFC), deep slate typography (#0F172A), and emerald brand accents (#059669 / #064E3B).   Responsiveness: Seamless layout adaptation across mobile (375px), tablet (768px), and desktop (1280px+) screens.Performance & Accessibility: Fast initial load, semantic HTML5 landmarks, and high text contrast ratios.4. Technical Architecture & Folder StructureFramework: Next.js (App Router) with TypeScriptStyling & Icons: Tailwind CSS, Lucide ReactDirectory Layout:Plaintextsrc/
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── Navbar.tsx
+│   ├── Hero.tsx
+│   ├── Pillars.tsx
+│   ├── ServicesTabs.tsx
+│   ├── ProductsGrid.tsx
+│   ├── SocialProof.tsx
+│   ├── ImpactGallery.tsx
+│   ├── ConsultationModal.tsx
+│   └── Footer.tsx
+└── data/
+    └── siteData.ts

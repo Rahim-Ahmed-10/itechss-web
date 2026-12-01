@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-
 import MobileDrawer from "@/components/MobileDrawer";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
-
+import Pillars, { ServiceTabKey } from "@/components/Pillars";
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<ServiceTabKey>("skill-up");
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
@@ -26,6 +26,7 @@ export default function Home() {
 
       <main className="flex-1">
         <Hero onOpenConsultation={() => setModalOpen(true)} />
+        <Pillars onSelectPillar={(tab) => setActiveTab(tab)} />
       </main>
 
       {modalOpen && (
