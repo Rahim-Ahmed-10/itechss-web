@@ -12,10 +12,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const LOGO_ICON_URL =
+  "https://itechss.net/wp-content/uploads/2025/01/headerlogo-removebg-preview.png";
+
 export const metadata: Metadata = {
   title: "iTechss | People, Process & Product Innovation",
   description:
     "IT consulting, corporate skill-up programs, and enterprise software solutions.",
+  icons: {
+    icon: [
+      {
+        url: LOGO_ICON_URL,
+        type: "image/png",
+      },
+    ],
+    shortcut: LOGO_ICON_URL,
+    apple: LOGO_ICON_URL,
+  },
 };
 
 export default function RootLayout({
@@ -28,7 +41,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+      <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
         {children}
       </body>
     </html>
