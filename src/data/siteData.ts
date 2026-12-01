@@ -138,3 +138,30 @@ export const serviceCategories = [
     ],
   },
 ];
+
+export const enterpriseProducts = [
+  {
+    id: "lms",
+    title: "Learning Management System",
+    tag: "Corporate Upskilling",
+    description:
+      "Empower your workforce with a scalable e-learning platform. Streamline employee training, track progress, and foster continuous growth with intuitive, centralized educational tools.",
+    features: ["Progress Tracking", "Role-Based Access", "Training Analytics"],
+  },
+  {
+    id: "ecommerce",
+    title: "E-Commerce",
+    tag: "Digital Commerce",
+    description:
+      "Launch robust, secure, and scalable online storefronts. We build tailored e-commerce platforms designed to deliver seamless user experiences, simplify transaction management, and drive digital sales.",
+    features: ["Secure Checkout", "Order & Inventory Sync", "Mobile Ready"],
+  },
+  {
+    id: "erp",
+    title: "ERP (Enterprise Resource Planning)",
+    tag: "Operations & Automation",
+    description:
+      "Centralize your data and automate daily operations. Our custom ERP solutions connect core business processes—from finance to HR—improving overall efficiency, agility, and decision-making.",
+    features: ["Finance & HR Modules", "Real-Time Reporting", "Workflow Automation"],
+  },
+];

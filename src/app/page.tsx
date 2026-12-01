@@ -6,6 +6,7 @@ import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import Pillars, { ServiceTabKey } from "@/components/Pillars";
 import ServicesTabs from "@/components/ServicesTabs";
+import ProductsGrid from "@/components/ProductsGrid";
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -33,6 +34,7 @@ export default function Home() {
           onTabChange={(tab) => setActiveTab(tab)}
           onOpenConsultation={() => setModalOpen(true)}
         />
+        <ProductsGrid onOpenConsultation={() => setModalOpen(true)} />
       </main>
 
       {modalOpen && (
