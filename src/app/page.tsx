@@ -8,6 +8,7 @@ import Pillars, { ServiceTabKey } from "@/components/Pillars";
 import ServicesTabs from "@/components/ServicesTabs";
 import ProductsGrid from "@/components/ProductsGrid";
 import SocialProof from "@/components/SocialProof";
+import ImpactGallery from "@/components/ImpactGallery";
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -37,6 +38,7 @@ export default function Home() {
         />
         <ProductsGrid onOpenConsultation={() => setModalOpen(true)} />
           <SocialProof />
+          <ImpactGallery onOpenConsultation={() => setModalOpen(true)} />
       </main>
 
       {modalOpen && (

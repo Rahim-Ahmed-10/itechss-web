@@ -180,3 +180,33 @@ export const featuredTestimonial = {
   author: "Pranjan Das",
   role: "General Manager, Robi Axiata Ltd.",
 };
+
+export const impactMoments = [
+  {
+    id: "cbap-workshop",
+    category: "Skill-Up",
+    title: "CBAP & Business Analysis Cohort",
+    caption:
+      "Interactive cohort sessions focused on structured requirements analysis, stakeholder alignment, and practical case studies.",
+    meta: "Corporate Training",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlKglQsYIwcjQ_KuuKfqmfnOnfRLOh9IpvLAjwx8MAoi863aQjBr_mf7l8&s=10",
+  },
+  {
+    id: "service-design-lab",
+    category: "Consultancy",
+    title: "Process Mapping & Service Design Lab",
+    caption:
+      "Collaborative discovery workshops helping teams standardize workflows and remove operational friction.",
+    meta: "Process Advisory",
+    image: "https://corporate-assets.lucid.co/co/223c5b1f-8ee3-4e1a-af1f-16236e5d6395.png?v=1778873240330",
+  },
+  {
+    id: "enterprise-rollout",
+    category: "Technology",
+    title: "Enterprise System Architecture & Rollout",
+    caption:
+      "Cross-functional alignment sessions covering platform integration, user adoption, and scalable delivery.",
+    meta: "Digital Delivery",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD0mqI_eLCH9hT8hw0qCQCTM3o9GPuy-iybAkHijadFg&s",
+  },
+];
