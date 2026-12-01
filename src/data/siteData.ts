@@ -165,3 +165,18 @@ export const enterpriseProducts = [
     features: ["Finance & HR Modules", "Real-Time Reporting", "Workflow Automation"],
   },
 ];
+
+export const trustedClients = [
+  "Prime Bank",
+  "Robi Axiata",
+  "PMI Bangladesh",
+  "Soft BD",
+  "Max Foundation",
+];
+
+export const featuredTestimonial = {
+  quote:
+    "Working with iTechss helped align our teams with structured processes and practical execution. Their consulting and capability-building approach brought clarity and measurable momentum to our initiatives.",
+  author: "Pranjan Das",
+  role: "General Manager, Robi Axiata Ltd.",
+};

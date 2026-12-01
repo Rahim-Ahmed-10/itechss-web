@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Pillars, { ServiceTabKey } from "@/components/Pillars";
 import ServicesTabs from "@/components/ServicesTabs";
 import ProductsGrid from "@/components/ProductsGrid";
+import SocialProof from "@/components/SocialProof";
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -35,6 +36,7 @@ export default function Home() {
           onOpenConsultation={() => setModalOpen(true)}
         />
         <ProductsGrid onOpenConsultation={() => setModalOpen(true)} />
+          <SocialProof />
       </main>
 
       {modalOpen && (

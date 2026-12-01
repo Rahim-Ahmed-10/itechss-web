@@ -1,10 +1,34 @@
-Software Requirements Specification (SRS)Project Title: iTechss Corporate Website Redesign & Interactive SkeletonReference Website: www.itechss.netTarget Delivery: December 2, 2026   1. Project Overview & ObjectivePurpose: Redesign and modernize the existing itechss.net web presence into a clean, high-converting B2B enterprise consulting, corporate training, and software solutions platform.   Core Scope: Deliver a complete website navigation skeleton (multi-level dropdown architecture and full sitemap) paired with a fully functional, responsive Landing Page.   Brand Positioning: "People and Process Drive Product Innovation" — anchored on three pillars: Skill-Up, Consultancy Services, and Technology Solutions.   2. Functional Requirements (FR)FR-01 — Navigation Skeleton & Mega-Dropdowns:Sticky top header featuring the itechss brand identity, search trigger, primary navigation links (About Us, Skill-Up, Consultancy Services, Technology Solutions), and a primary CTA (Book a Consultation).   Interactive dropdown menus displaying sub-pages for each category to demonstrate the full site skeleton.   Responsive mobile drawer menu for smaller viewports.FR-02 — Hero & Core Pillars Section:High-contrast split hero section communicating the brand's core value proposition with primary and secondary action buttons.   Three interactive pillar cards (The Right Skills, The Right Growth, Map Your Process, Maximize Impact!, and Strategic Digital Solutions For Lasting Success) linked directly to their respective service tabs.   FR-03 — Interactive Tabbed Services Explorer:Consolidate long-scrolling service lists into three switchable tabs:Skill-Up & Training: CBAP Certification, Service Design Workshop, Digital Product Management.   Business Consultancy: Business Process Documentation, Requirements Gathering, Software Selection, System Implementation.   Enterprise Software Solutions: Enterprise Mobility, Software Integration, Maintenance & Support, Custom Product Development, AI/IoT/Blockchain Consulting.   FR-04 — Enterprise Products Showcase:Structured product grid highlighting flagship platforms: Learning Management System (LMS), E-Commerce Platform, and Custom ERP, complete with feature highlights and demo request triggers.FR-05 — Social Proof & Impact Gallery:Client logo strip featuring verified engagements (Prime Bank, Robi Axiata, PMI Bangladesh, Soft BD, Max Foundation).   Testimonial spotlight featuring Pranjan Das (General Manager, Robi Axiata Ltd).   Clean grid layout for Impact Moments training and corporate event photos.   FR-06 — Consultation Booking Modal & Sitemap Footer:Interactive modal triggered by CTA buttons allowing prospective clients to submit their name, company, service interest, and message.Comprehensive footer organizing the entire website skeleton into logical columns.3. Non-Functional Requirements (NFR)Visual Design & UX: Transition from heavy flat green backgrounds to a clean off-white canvas (#F8FAFC), deep slate typography (#0F172A), and emerald brand accents (#059669 / #064E3B).   Responsiveness: Seamless layout adaptation across mobile (375px), tablet (768px), and desktop (1280px+) screens.Performance & Accessibility: Fast initial load, semantic HTML5 landmarks, and high text contrast ratios.4. Technical Architecture & Folder StructureFramework: Next.js (App Router) with TypeScriptStyling & Icons: Tailwind CSS, Lucide ReactDirectory Layout:Plaintextsrc/
+# iTechss — Corporate Website Redesign & Interactive Skeleton
+
+A modern redesign and interactive navigation skeleton for **iTechss** (`www.itechss.net`), built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. The project modernizes the brand's digital presence around its core positioning: **"People and Process Drive Product Innovation"** across **Skill-Up**, **Consultancy Services**, and **Technology Solutions**.
+
+## Key Features & Sections
+
+- **Navigation Skeleton & Search:** Sticky header with multi-category dropdown previews (*About Us*, *Skill-Up*, *Consultancy Services*, *Technology Solutions*), live service search filtering, a mobile navigation drawer, and a consultation trigger.
+- **Hero & Three Core Pillars:** Split hero section introducing the brand value proposition paired with interactive pillar cards (*Skill-Up*, *Consultancy*, *Technology*) that sync with the services explorer.
+- **Interactive Tabbed Services Explorer:** Switchable tabs organizing corporate training/skill-up programs, business process & software consultancy, and enterprise software capabilities.
+- **Enterprise Products Showcase:** Dedicated showcase cards for flagship solutions including **Learning Management System (LMS)**, **E-Commerce Platform**, and **Custom ERP**.
+- **Social Proof & Impact Moments:** Client engagement highlights (*Prime Bank*, *Robi Axiata*, *PMI Bangladesh*, *Soft BD*, *Max Foundation*), leadership testimonial spotlight, and event/workshop gallery.
+- **Consultation Booking & Sitemap Footer:** Interactive consultation modal and a structured footer reflecting the site architecture.
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React
+
+## Project Structure
+
+```text
+src/
 ├── app/
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
 ├── components/
 │   ├── Navbar.tsx
+│   ├── MobileDrawer.tsx
 │   ├── Hero.tsx
 │   ├── Pillars.tsx
 │   ├── ServicesTabs.tsx
@@ -15,3 +39,20 @@ Software Requirements Specification (SRS)Project Title: iTechss Corporate Websit
 │   └── Footer.tsx
 └── data/
     └── siteData.ts
+Getting Started
+Install dependencies:
+
+Bash
+npm install
+Run the development server:
+
+Bash
+npm run dev
+Open in browser:
+
+Visit http://localhost:3000 to view the application.
+
+Build for production:
+
+Bash
+npm run build
