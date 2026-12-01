@@ -1,3 +1,17 @@
+export interface TestimonialItem {
+  id: string;
+  author: string;
+  role: string;
+  quote: string;
+  image?: string;
+}
+
+export interface TrustedClient {
+  name: string;
+  url: string;
+  logo?: string;
+}
+
 export const navItems = [
   {
     label: "About Us",
@@ -42,22 +56,25 @@ export const corePillars = [
     id: "skill-up",
     tag: "People",
     title: "The Right Skills, The Right Growth",
-    description: "Upskilling and reskilling teams with globally recognized frameworks like CBAP and Service Design.",
+    description:
+      "Upskilling and reskilling teams with globally recognized frameworks like CBAP and Service Design.",
   },
   {
     id: "consultancy",
     tag: "Process",
     title: "Map Your Process, Maximize Impact!",
-    description: "Eliminate operational bottlenecks through structured business analysis and process documentation.",
+    description:
+      "Eliminate operational bottlenecks through structured business analysis and process documentation.",
   },
   {
     id: "technology",
     tag: "Product",
     title: "Strategic Digital Solutions For Lasting Success",
-    description: "Tailored ERP, LMS, CRM, and AI-enabled enterprise applications built for long-term scalability.",
+    description:
+      "Tailored ERP, LMS, CRM, and AI-enabled enterprise applications built for long-term scalability.",
   },
-
 ];
+
 export const serviceCategories = [
   {
     key: "skill-up" as const,
@@ -166,20 +183,33 @@ export const enterpriseProducts = [
   },
 ];
 
-export const trustedClients = [
-  "Prime Bank",
-  "Robi Axiata",
-  "PMI Bangladesh",
-  "Soft BD",
-  "Max Foundation",
+export const trustedClients: TrustedClient[] = [
+  {
+    name: "Dhaka Stock Exchange",
+    url: "https://www.dsebd.org",
+    logo: "https://www.dse.com.bd/payloadcms-media/a61ead720e573971/Untitled%20design-128x128.avif",
+  },
+  {
+    name: "Prime Bank",
+    url: "https://www.primebank.com.bd",
+    logo: "https://www.primebank.com.bd/web/new_assets/assets/images/new-logo-en.png",
+  },
+  {
+    name: "Soft BD",
+    url: "https://www.softbd.com",
+    logo: "https://softbdltd.com/wp-content/uploads/2024/11/cropped-Softbd-Logo.png",
+  },
+  {
+    name: "PMI Bangladesh",
+    url: "https://pmibangladesh.org",
+    logo: "https://www.pmibdchapter.org/pmibd_brand.svg",
+  },
+  {
+    name: "Max Foundation",
+    url: "https://www.maxfoundation.org",
+    logo: "https://maxfoundation.org/wp-content/uploads/2021/05/logo.png",
+  },
 ];
-
-export const featuredTestimonial = {
-  quote:
-    "Working with iTechss helped align our teams with structured processes and practical execution. Their consulting and capability-building approach brought clarity and measurable momentum to our initiatives.",
-  author: "Pranjan Das",
-  role: "General Manager, Robi Axiata Ltd.",
-};
 
 export const impactMoments = [
   {
@@ -189,7 +219,8 @@ export const impactMoments = [
     caption:
       "Interactive cohort sessions focused on structured requirements analysis, stakeholder alignment, and practical case studies.",
     meta: "Corporate Training",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlKglQsYIwcjQ_KuuKfqmfnOnfRLOh9IpvLAjwx8MAoi863aQjBr_mf7l8&s=10",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrhUQRyxkuzSZhbRzCgANuHOVVGu5TDWa84cP7-h6zByGLTU0zhCYzyOk&s=10",
   },
   {
     id: "service-design-lab",
@@ -198,7 +229,8 @@ export const impactMoments = [
     caption:
       "Collaborative discovery workshops helping teams standardize workflows and remove operational friction.",
     meta: "Process Advisory",
-    image: "https://corporate-assets.lucid.co/co/223c5b1f-8ee3-4e1a-af1f-16236e5d6395.png?v=1778873240330",
+    image:
+      "https://corporate-assets.lucid.co/co/223c5b1f-8ee3-4e1a-af1f-16236e5d6395.png?v=1778873240330",
   },
   {
     id: "enterprise-rollout",
@@ -207,6 +239,36 @@ export const impactMoments = [
     caption:
       "Cross-functional alignment sessions covering platform integration, user adoption, and scalable delivery.",
     meta: "Digital Delivery",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD0mqI_eLCH9hT8hw0qCQCTM3o9GPuy-iybAkHijadFg&s",
+    image:
+      "https://bizzdesign.com/sites/default/files/inline-images/key-components-of-enterprise-architecture.webp",
   },
 ];
+
+export const testimonials: TestimonialItem[] = [
+  {
+    id: "pranjan-das",
+    author: "Pranjan Das",
+    role: "General Manager, Customer Insights & Complaints and OSS — Robi Axiata Ltd",
+    quote:
+      "Pursuing CBAP certification under structured guidance sharpened strategic thinking, strengthened leadership confidence, and turned BABOK concepts into practical real-world execution.",
+    image: "https://itechss.net/wp-content/uploads/2025/06/Pranjan-Das.jpeg",
+  },
+  {
+    id: "aym-mostafa",
+    author: "AYM Mostafa",
+    role: "Chief Technology Officer — Prime Bank PLC",
+    quote:
+      "The focused CBAP training elevated our IT and business analysis capability with practical frameworks aligned to modern banking transformation and digital excellence.",
+    image: "https://itechss.net/wp-content/uploads/2025/06/A-Y-M-Mostafa.jpeg",
+  },
+  {
+    id: "imam-mahmud-riad",
+    author: "Imam Mahmud Riad",
+    role: "Country Manager — Max Foundation",
+    quote:
+      "iTechss combined market insight, service design, and practical operational roadmaps to address service gaps and create sustainable impact for community health agents.",
+    image: "https://itechss.net/wp-content/uploads/2025/06/Imam-Mahmud-Riad.jpeg",
+  },
+];
+
+export const featuredTestimonial = testimonials[0];

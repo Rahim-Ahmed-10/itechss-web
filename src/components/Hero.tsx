@@ -1,181 +1,237 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, Building2 } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Building2,
+  GraduationCap,
+  Compass,
+  Layers,
+} from "lucide-react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 interface HeroProps {
   onOpenConsultation: () => void;
 }
 
-export default function Hero({ onOpenConsultation }: HeroProps) {
-  return (
-    <section
-      id="about"
-      className="relative overflow-hidden bg-white"
-    >
-      {/* Soft Premium Enterprise Background */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Soft colored glows */}
-        <div className="absolute top-0 right-0 h-[520px] w-[520px] rounded-full bg-emerald-50 blur-[110px]" />
-        <div className="absolute bottom-0 left-0 h-[420px] w-[420px] rounded-full bg-teal-50/60 blur-[100px]" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 h-[300px] w-[700px] rounded-full bg-emerald-50/40 blur-[90px]" />
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-        {/* Subtle Grid Pattern (Enterprise feel) */}
+const framework = [
+  {
+    icon: GraduationCap,
+    title: "Skill-Up Programs",
+    tag: "People",
+    desc: "CBAP certification, service design & product management capability building.",
+  },
+  {
+    icon: Compass,
+    title: "Business Consultancy",
+    tag: "Process",
+    desc: "Process mapping, requirements engineering and right-fit software selection.",
+  },
+  {
+    icon: Layers,
+    title: "Technology Solutions",
+    tag: "Product",
+    desc: "Scalable ERP, LMS, e-commerce and custom enterprise platforms.",
+  },
+];
+
+export default function Hero({ onOpenConsultation }: HeroProps) {
+  const reduceMotion = useReducedMotion();
+
+  const copy: Variants = {
+    hidden: {},
+    show: { transition: { staggerChildren: reduceMotion ? 0 : 0.09 } },
+  };
+
+  const rise: Variants = {
+    hidden: reduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduceMotion ? 0 : 0.65, ease: EASE },
+    },
+  };
+
+  const card: Variants = {
+    hidden: reduceMotion ? { opacity: 1 } : { opacity: 0, y: 28, scale: 0.98 },
+    show: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: reduceMotion ? 0 : 0.8,
+        ease: EASE,
+        delay: reduceMotion ? 0 : 0.35,
+      },
+    },
+  };
+
+  return (
+    <section id="about" className="relative overflow-hidden bg-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-24 right-0 h-130 w-130 rounded-full bg-emerald-100/60 blur-[120px]" />
+        <div className="absolute bottom-0 left-0 h-100 w-100 rounded-full bg-teal-50 blur-[110px]" />
         <div
-          className="absolute inset-0 opacity-[0.035]"
+          className="absolute inset-0 opacity-[0.05]"
           style={{
-            backgroundImage: `
-              linear-gradient(to right, #0f172a 1px, transparent 1px),
-              linear-gradient(to bottom, #0f172a 1px, transparent 1px)
-            `,
+            backgroundImage:
+              "linear-gradient(to right, #0f172a 1px, transparent 1px), linear-gradient(to bottom, #0f172a 1px, transparent 1px)",
             backgroundSize: "48px 48px",
+            maskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 80%)",
           }}
         />
-
-        {/* Soft diagonal accent circles */}
-        <div className="absolute -right-20 top-20 h-[500px] w-[500px] rotate-12 rounded-full border border-emerald-100/40" />
-        <div className="absolute -left-32 bottom-10 h-[400px] w-[400px] -rotate-12 rounded-full border border-teal-100/30" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-20">
-          
-          {/* Left Content */}
-          <div className="lg:col-span-6">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-[13px] font-medium text-emerald-800">
-              <Building2 className="h-3.5 w-3.5 text-emerald-600" />
-              Trusted IT Consulting & Enterprise Solutions
-            </div>
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Left content */}
+          <motion.div
+            variants={copy}
+            initial="hidden"
+            animate="show"
+            className="lg:col-span-6"
+          >
+            <motion.div
+              variants={rise}
+              className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-4 py-1.5 text-[13px] font-medium text-emerald-800 shadow-xs backdrop-blur"
+            >
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100">
+                <Building2 className="h-3 w-3 text-emerald-700" />
+              </span>
+              Trusted IT Consulting &amp; Enterprise Solutions
+            </motion.div>
 
-            {/* Heading */}
-            <h1 className="mt-7 text-[2.6rem] font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.15]">
-              People and Process Drive{" "}
-              <span className="text-emerald-600">Product Innovation</span>
-            </h1>
+            <motion.h1
+              variants={rise}
+              className="mt-7 text-balance text-[2.6rem] font-semibold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.6rem]"
+            >
+              People and process drive product innovation
+            </motion.h1>
 
-            {/* Description */}
-            <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-slate-600">
+            <motion.p
+              variants={rise}
+              className="mt-6 max-w-[52ch] text-pretty text-[17px] leading-relaxed text-slate-600"
+            >
               We help organizations scale with structured business analysis,
               industry-aligned skill development, and tailored ERP, LMS, and
               custom software platforms.
-            </p>
+            </motion.p>
 
-            {/* CTAs */}
-            <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <motion.div
+              variants={rise}
+              className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+            >
               <a
                 href="#services"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-7 py-4 text-[15px] font-semibold text-white shadow-lg shadow-emerald-200/60 transition-all duration-300 hover:bg-emerald-700 hover:shadow-xl hover:shadow-emerald-300/50 hover:-translate-y-0.5"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-emerald-600 px-7 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-emerald-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-xl hover:shadow-emerald-600/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                Explore Solutions
-                <ArrowRight className="h-4.5 w-4.5 transition-transform duration-300 group-hover:translate-x-1" />
+                Explore solutions
+                <ArrowRight className="h-4.5 w-4.5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
               </a>
 
               <button
                 type="button"
                 onClick={onOpenConsultation}
-                className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-7 py-4 text-[15px] font-semibold text-slate-800 transition-all duration-300 hover:border-slate-300 hover:bg-slate-50 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/80 px-7 py-3.5 text-[15px] font-semibold text-slate-800 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                Talk to Our Experts
+                Talk to our experts
               </button>
-            </div>
+            </motion.div>
 
-            {/* Trust Points */}
-            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-[14px] font-medium text-slate-600">
-              <span className="inline-flex items-center gap-2">
+            <motion.ul
+              variants={rise}
+              className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-[14px] font-medium text-slate-600"
+            >
+              <li className="inline-flex items-center gap-2">
                 <CheckCircle2 className="h-4.5 w-4.5 text-emerald-600" />
-                CBAP Certified Experts
-              </span>
-              <span className="inline-flex items-center gap-2">
+                CBAP certified experts
+              </li>
+              <li className="inline-flex items-center gap-2">
                 <CheckCircle2 className="h-4.5 w-4.5 text-emerald-600" />
-                Enterprise Ready Solutions
-              </span>
-            </div>
-          </div>
+                Enterprise-ready solutions
+              </li>
+            </motion.ul>
+          </motion.div>
 
-          {/* Right Premium Card */}
-          <div className="lg:col-span-6">
+          {/* Right: framework card */}
+          <motion.div
+            variants={card}
+            initial="hidden"
+            animate="show"
+            className="lg:col-span-6"
+          >
             <div className="relative">
-              {/* Soft glow behind card */}
-              <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-emerald-200/40 to-teal-100/30 blur-2xl" />
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 rounded-[2.5rem] bg-linear-to-br from-emerald-200/40 to-teal-100/30 blur-2xl"
+              />
 
-              <div className="relative overflow-hidden rounded-[1.8rem] border border-slate-200/80 bg-white shadow-2xl shadow-slate-200/60">
-                {/* Card Header */}
-                <div className="border-b border-slate-100 bg-slate-50/80 px-7 py-5">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-[12px] font-semibold uppercase tracking-wider text-emerald-600">
-                        Transformation Framework
-                      </p>
-                      <p className="mt-1 text-lg font-bold text-slate-900">
-                        How iTechss Creates Impact
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-[12px] font-semibold text-emerald-700">
-                      3 Pillars
-                    </span>
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-16px_rgba(15,23,42,0.18)]">
+                <div className="flex items-center justify-between gap-4 border-b border-slate-100 bg-slate-50/80 px-6 py-5 sm:px-7">
+                  <div>
+                    <p className="text-[13px] font-medium text-emerald-700">
+                      Transformation framework
+                    </p>
+                    <p className="mt-0.5 text-lg font-semibold tracking-tight text-slate-900">
+                      How iTechss creates impact
+                    </p>
                   </div>
+                  <span className="shrink-0 rounded-full bg-emerald-100 px-3 py-1 text-[12px] font-semibold text-emerald-800">
+                    3 pillars
+                  </span>
                 </div>
 
-                {/* Pillars */}
-                <div className="space-y-1 p-5">
-                  {[
-                    {
-                      number: "01",
-                      title: "Skill-Up Programs",
-                      tag: "People",
-                      desc: "CBAP certification, service design & product management capability building.",
-                    },
-                    {
-                      number: "02",
-                      title: "Business Consultancy",
-                      tag: "Process",
-                      desc: "Process mapping, requirements engineering and right-fit software selection.",
-                    },
-                    {
-                      number: "03",
-                      title: "Technology Solutions",
-                      tag: "Product",
-                      desc: "Scalable ERP, LMS, e-commerce and custom enterprise platforms.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.number}
-                      className="group flex gap-4 rounded-2xl p-4 transition-all duration-300 hover:bg-slate-50"
-                    >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-sm font-bold text-emerald-700 group-hover:bg-emerald-100 transition-colors">
-                        {item.number}
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2.5">
-                          <h3 className="text-[15px] font-semibold text-slate-900">
-                            {item.title}
-                          </h3>
-                          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
-                            {item.tag}
-                          </span>
+                <ol className="relative p-4 sm:p-5">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-12 bottom-12 left-[2.65rem] w-px bg-linear-to-b from-emerald-200 via-emerald-300 to-emerald-200 sm:left-[2.9rem]"
+                  />
+
+                  {framework.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <li
+                        key={item.title}
+                        className="group relative flex gap-4 rounded-2xl p-4 transition-colors duration-300 hover:bg-emerald-50/50"
+                      >
+                        <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-4 ring-white transition-colors duration-300 group-hover:bg-emerald-600 group-hover:text-white">
+                          <Icon className="h-5 w-5" strokeWidth={1.75} />
                         </div>
-                        <p className="mt-1 text-[13px] leading-relaxed text-slate-500">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <h3 className="text-[15px] font-semibold text-slate-900">
+                              {item.title}
+                            </h3>
+                            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                              {item.tag}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">
+                            {item.desc}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
 
-                {/* Bottom Bar */}
-                <div className="border-t border-slate-100 bg-slate-50/60 px-7 py-4">
-                  <div className="flex items-center justify-between text-[13px]">
-                    <span className="text-slate-500">
-                      Trusted by banking, telecom & enterprise clients
-                    </span>
-                    <span className="font-semibold text-emerald-700">
-                      Enterprise Ready
-                    </span>
-                  </div>
+                <div className="flex items-center justify-between gap-4 border-t border-slate-100 bg-slate-50/60 px-6 py-4 text-[13px] sm:px-7">
+                  <span className="text-slate-600">
+                    Trusted by banking, telecom &amp; enterprise clients
+                  </span>
+                  <span className="hidden shrink-0 items-center gap-1.5 font-semibold text-emerald-700 sm:inline-flex">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    Enterprise ready
+                  </span>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
