@@ -56,4 +56,85 @@ export const corePillars = [
     title: "Strategic Digital Solutions For Lasting Success",
     description: "Tailored ERP, LMS, CRM, and AI-enabled enterprise applications built for long-term scalability.",
   },
+
+];
+export const serviceCategories = [
+  {
+    key: "skill-up" as const,
+    label: "Skill-Up & Training",
+    subtitle:
+      "Upskilling and reskilling teams with practical frameworks, leadership workshops, and certification guidance.",
+    highlights: [
+      {
+        title: "CBAP Certification Prep",
+        summary:
+          "Structured preparation around BABOK standards to sharpen strategic business analysis and decision-making.",
+        badge: "Business Analysis",
+      },
+      {
+        title: "Service Design Workshop",
+        summary:
+          "Align internal processes, touchpoints, and resources to create seamless user-centered experiences.",
+        badge: "Experience Design",
+      },
+      {
+        title: "Digital Product Management",
+        summary:
+          "Build product roadmaps, prioritize high-impact features, and align technical and business teams.",
+        badge: "Product Strategy",
+      },
+    ],
+  },
+  {
+    key: "consultancy" as const,
+    label: "Business Consultancy",
+    subtitle:
+      "Analyze operations, remove workflow bottlenecks, and select the right digital systems for your organization.",
+    highlights: [
+      {
+        title: "Standardising Business Processes",
+        summary:
+          "Clear business process documentation that brings consistency and visibility across teams.",
+        badge: "Process Mapping",
+      },
+      {
+        title: "Gathering Business Requirements",
+        summary:
+          "Structured requirements engineering so you invest in software your team will genuinely adopt.",
+        badge: "Requirements",
+      },
+      {
+        title: "Choosing Business Software",
+        summary:
+          "Objective evaluation and vendor/platform selection tailored to operational scale and budget.",
+        badge: "Advisory",
+      },
+    ],
+  },
+  {
+    key: "technology" as const,
+    label: "Enterprise Software",
+    subtitle:
+      "Tailored enterprise platforms, system integration, and modern tech solutions built for long-term growth.",
+    highlights: [
+      {
+        title: "Enterprise Mobility & Integration",
+        summary:
+          "Connect departmental workflows with real-time data flow and secure mobile interfaces.",
+        badge: "Integration & Mobile",
+      },
+      {
+        title: "Software Product Development",
+        summary:
+          "End-to-end engineering of user-centric web and enterprise software products from concept to launch.",
+        badge: "Custom Engineering",
+      },
+      {
+        title: "AI, IoT, Cloud & Maintenance",
+        summary:
+          "Advisory, ongoing support, and modern technology adoption across AI, blockchain, IoT, and cloud.",
+        badge: "Modern Tech & Support",
+      },
+    ],
+  },
 ];

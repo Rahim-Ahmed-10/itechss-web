@@ -5,6 +5,7 @@ import MobileDrawer from "@/components/MobileDrawer";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import Pillars, { ServiceTabKey } from "@/components/Pillars";
+import ServicesTabs from "@/components/ServicesTabs";
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -27,6 +28,11 @@ export default function Home() {
       <main className="flex-1">
         <Hero onOpenConsultation={() => setModalOpen(true)} />
         <Pillars onSelectPillar={(tab) => setActiveTab(tab)} />
+          <ServicesTabs
+          activeTab={activeTab}
+          onTabChange={(tab) => setActiveTab(tab)}
+          onOpenConsultation={() => setModalOpen(true)}
+        />
       </main>
 
       {modalOpen && (
